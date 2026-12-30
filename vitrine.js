@@ -5,11 +5,20 @@
   const CONFIG = {
     email: "valentin.auffray@proton.me",
     prixBase: 690,
-    prixLancement: 390, // laisser à 0 pour retirer l'offre de lancement
+    prixLancement: 390,
     placesLancement: 3,
+    placesRestantes: 3, // à baisser à chaque devis signé ; à 0, tout repasse au prix de base
     prixModification: 30,
     seuilTroisFois: 750,
   };
+
+  const LANCEMENT = CONFIG.placesRestantes > 0;
+  const PRIX = LANCEMENT ? CONFIG.prixLancement : CONFIG.prixBase;
+  const PLACES = CONFIG.placesRestantes === 1
+    ? "plus qu'une place"
+    : CONFIG.placesRestantes < CONFIG.placesLancement
+      ? `plus que ${CONFIG.placesRestantes} places`
+      : `${CONFIG.placesRestantes} places`;
 
   const MODELES = [
     {
@@ -120,7 +129,7 @@
     const PAGES = ["L'équipe", "Traiteur", "Galerie", "Actualités", "Recrutement"];
     const choix = new Set();
     let pages = 0;
-    const base = CONFIG.prixLancement || CONFIG.prixBase;
+    const base = PRIX;
 
     $("options").innerHTML = `
       <div class="option option--base"><span>Le site<small>Une page complète, à vos couleurs</small></span><b>${euros(base)}</b></div>
@@ -168,9 +177,9 @@
       const options = [...choix].reduce((s, cle) => s + TARIFS[cle].prix, 0) + pages * TARIFS.page.prix;
       compteur(base + options);
       $("total-lu").textContent = `Total : ${euros(base + options)}`;
-      $("total-titre").textContent = CONFIG.prixLancement ? `Prix pour mes ${CONFIG.placesLancement} premiers clients` : "Votre site";
-      $("total-note").innerHTML = CONFIG.prixLancement
-        ? `Ensuite ${euros(CONFIG.prixBase + options)}.<span> En échange : un avis et votre accord pour montrer le site.</span>`
+      $("total-titre").textContent = LANCEMENT ? `Offre de lancement, ${PLACES}` : "Votre site";
+      $("total-note").innerHTML = LANCEMENT
+        ? `Tarif normal : ${euros(CONFIG.prixBase + options)}.<span> En échange : un avis et votre accord pour montrer le site.</span>`
         : "Prix définitif fixé dans le devis.";
       $("nb-pages").textContent = pages;
       $("options").querySelector('[data-pas="-1"]').disabled = pages === 0;
@@ -307,7 +316,7 @@
       const f = FONCTIONS[Number(c.value)];
       if (f.tarif) lignes.push(f.tarif);
     });
-    const base = CONFIG.prixLancement || CONFIG.prixBase;
+    const base = PRIX;
     const total = lignes.reduce((somme, cle) => somme + TARIFS[cle].prix, base) + nbPages() * TARIFS.page.prix;
     return { lignes, total, base };
   }
@@ -392,7 +401,7 @@
     if (options.length) lignes.push("", "Ce que j'aimerais sur le site :", ...options.map((o) => "- " + o));
 
     const { lignes: supplements, total, base } = estimation();
-    lignes.push("", `Estimation indicative : ${euros(total)}`, `- Site vitrine : ${euros(base)}${CONFIG.prixLancement ? ` (tarif des ${CONFIG.placesLancement} premiers clients, ${euros(CONFIG.prixBase)} ensuite)` : ""}`);
+    lignes.push("", `Estimation indicative : ${euros(total)}`, `- Site vitrine : ${euros(base)}${LANCEMENT ? ` (offre de lancement, tarif normal ${euros(CONFIG.prixBase)})` : ""}`);
     if (nbPages()) lignes.push(`- Pages supplémentaires : ${nbPages()} x ${euros(TARIFS.page.prix)}`);
     supplements.forEach((cle) => lignes.push(`- ${TARIFS[cle].nom} : ${plus(cle)}`));
 
