@@ -4,7 +4,7 @@
   // Réglages de la vitrine
   const CONFIG = {
     email: "valentin.auffray@proton.me",
-    prixBase: 490,
+    prixBase: 690,
     prixLancement: 390, // laisser à 0 pour retirer l'offre de lancement
     placesLancement: 3,
     prixModification: 30,
@@ -66,7 +66,6 @@
     { nom: "Formulaire de contact", tarif: "contact" },
     { nom: "Paiement en ligne de quelques produits", tarif: "paiement" },
     { nom: "Version en anglais", tarif: "anglais" },
-    { nom: "Une page en plus", tarif: "page" },
     { nom: "Une grande carte (plus de 40 plats)", tarif: "grandeCarte" },
   ];
 
@@ -88,38 +87,134 @@
 
   // ---------- Page de présentation ----------
 
-  if ($("liste-modeles")) $("liste-modeles").innerHTML = MODELES.map((m) => `
-    <article class="modele">
-      <a class="modele__apercu" href="demos/${m.id}/index.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo ${esc(m.nom)}">
-        <iframe src="demos/${m.id}/index.html" title="Aperçu ${esc(m.nom)}" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>
-      </a>
-      <h3>${esc(m.nom)}</h3>
-      <p class="modele__pour">${esc(m.pour)}</p>
-      <ul class="modele__points">${m.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-      <div class="actions">
-        <a class="bouton bouton--contour" href="demos/${m.id}/index.html" target="_blank" rel="noopener">Voir la démo</a>
-        <a class="bouton" href="demande.html?modele=${m.id}">Choisir ce modèle</a>
-      </div>
-    </article>`).join("");
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if ($("prix")) {
-    $("prix").textContent = CONFIG.prixLancement
-      ? `À partir de ${euros(CONFIG.prixBase)}, et ${euros(CONFIG.prixLancement)} pour mes ${CONFIG.placesLancement} premiers clients.`
-      : `À partir de ${euros(CONFIG.prixBase)}.`;
-    $("prix").hidden = false;
+  function exemples() {
+    const noms = { cafe: "Café", commerce: "Épicerie", artisan: "Menuisier" };
+    const ordi = $("vue-ordi"), tel = $("vue-tel");
+    $("onglets").innerHTML = MODELES.map((m) => `<button type="button" data-id="${m.id}">${noms[m.id]}</button>`).join("");
+    const choisir = (id) => {
+      ordi.src = `apercus/${id}-o.webp`;
+      tel.src = `apercus/${id}-t.webp`;
+      ordi.alt = `Site d'exemple, ${noms[id]}, sur ordinateur`;
+      tel.alt = `Le même site sur téléphone`;
+      $("ouvrir-demo").href = `demos/${id}/index.html`;
+      $("onglets").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === id));
+    };
+    $("onglets").addEventListener("click", (e) => { if (e.target.dataset.id) choisir(e.target.dataset.id); });
+    choisir("artisan");
   }
 
-  if ($("tarifs-base")) {
-    $("tarifs-base").textContent = euros(CONFIG.prixBase);
-    $("tarifs-inclus").innerHTML = INCLUS.map((i) => `<li>${esc(i)}</li>`).join("");
-    $("tarifs-options").innerHTML = Object.entries(TARIFS).map(([cle, t]) => `
-      <tr><th scope="row">${esc(t.nom)}</th><td>${plus(cle)}${t.unite ? " " + t.unite : ""}</td></tr>`).join("") + `
-      <tr><th scope="row">Modification après la mise en ligne</th><td>${euros(CONFIG.prixModification)} par demande</td></tr>`;
-    if (CONFIG.prixLancement) {
-      $("tarifs-lancement").innerHTML = `<strong>Offre de lancement : ${euros(CONFIG.prixLancement)} au lieu de ${euros(CONFIG.prixBase)}</strong> pour mes ${CONFIG.placesLancement} premiers clients, en échange d'un avis et de l'autorisation de présenter votre site comme référence.`;
-      $("tarifs-lancement").hidden = false;
-    }
-    $("tarifs-paiement").textContent = `Jusqu'à ${euros(CONFIG.seuilTroisFois)} : 50 % à la commande, 50 % avant la mise en ligne. Au-delà : en trois fois (commande, première version, mise en ligne).`;
+  function calculateur() {
+    const LISTE = [
+      ["surmesure", "Design sur mesure", "Une mise en page créée pour vous"],
+      ["textes", "Rédaction des textes", "À partir de nos échanges"],
+      ["logoPropre", "Logo existant remis au propre", ""],
+      ["logoCreation", "Création d'un logo simple", "À partir de votre nom"],
+      ["reservation", "Réservation en ligne", "Avec votre outil : TheFork, Planity, Calendly..."],
+      ["contact", "Formulaire de contact", ""],
+      ["paiement", "Paiement en ligne", "Jusqu'à 10 produits"],
+      ["grandeCarte", "Grande carte", "Plus de 40 plats à saisir"],
+      ["anglais", "Version en anglais", ""],
+    ];
+    const PAGES = ["L'équipe", "Traiteur", "Galerie", "Actualités", "Recrutement"];
+    const choix = new Set();
+    let pages = 0;
+    const base = CONFIG.prixLancement || CONFIG.prixBase;
+
+    $("options").innerHTML = `
+      <div class="option option--base"><span>Le site<small>Une page complète, à vos couleurs</small></span><b>${euros(base)}</b></div>
+      <div class="option option--pages"><span>Pages supplémentaires<small>${euros(TARIFS.page.prix)} par page</small></span>
+        <span class="pas"><button type="button" data-pas="-1" aria-label="Retirer une page">−</button><output id="nb-pages" aria-live="polite">0</output><button type="button" data-pas="1" aria-label="Ajouter une page">+</button></span></div>` +
+      LISTE.map(([cle, nom, aide]) => `
+      <label class="option"><input type="checkbox" value="${cle}"><span>${nom}${aide ? `<small>${aide}</small>` : ""}</span><b>${plus(cle)}</b></label>`).join("");
+
+    const mini = (neuf) => {
+      const a = (cle) => choix.has(cle);
+      const n = (cle) => (neuf === cle ? " neuf" : "");
+      const nom = $("nom-commerce").value.trim() || "Le Café du Coin";
+      const plats = [["Croque-monsieur", "11 €"], ["Salade de saison", "13 €"], ["Plat du jour", "15 €"], ["Tarte maison", "7 €"]];
+      if (a("grandeCarte")) plats.push(["Soupe à l'oignon", "9 €"], ["Omelette, frites", "12 €"], ["Entrecôte", "22 €"], ["Poisson du marché", "19 €"], ["Assiette de fromages", "10 €"], ["Mousse au chocolat", "7 €"], ["Café gourmand", "9 €"], ["Glace artisanale", "6 €"]);
+      const logo = a("logoCreation") || a("logoPropre")
+        ? `<span class="mini__logo${a("logoPropre") ? " mini__logo--propre" : ""}${n("logoCreation")}${n("logoPropre")}">${esc(nom.replace(/^(le|la|les|l'|au|aux|chez)\s*/i, "").charAt(0).toUpperCase() || nom.charAt(0))}</span>` : "";
+      $("mini").className = "mini" + (a("surmesure") ? " mini--mesure" : "");
+      $("mini").innerHTML = `
+        <div class="mini__tete"><span class="mini__nom">${logo}${esc(nom)}</span><span>La carte</span><span>Horaires</span>
+          ${PAGES.slice(0, pages).map((p, i) => `<span class="${i === pages - 1 ? n("page") : ""}">${p}</span>`).join("")}
+          ${a("anglais") ? `<span class="${n("anglais")}"><b>FR</b> / EN</span>` : ""}</div>
+        <div class="mini__heros${n("surmesure")}"><div><strong>Du café le matin, une terrasse le soir</strong>
+          ${a("textes") ? `<span class="${n("textes")}">On vous accueille dès le petit-déjeuner, avec une cuisine simple et des produits du marché.</span>` : `<span class="mini__attente"><i></i><i></i><i></i></span>`}
+          ${a("reservation") ? `<span class="mini__bouton${n("reservation")}">Réserver une table</span>` : ""}</div>
+          <img src="demos/cafe/img/salle.jpg" alt=""></div>
+        ${a("paiement") ? `<div class="mini__bloc${n("paiement")}"><strong>À emporter</strong><div class="mini__produits"><span>Café en grains<em>Acheter, 9 €</em></span><span>Brunch pour 2<em>Acheter, 38 €</em></span><span>Bon cadeau<em>Acheter, 30 €</em></span></div></div>` : ""}
+        ${a("contact") ? `<div class="mini__bloc${n("contact")}"><strong>Nous écrire</strong><div class="mini__champs"><span>Votre nom</span><span>Votre mail</span><span class="long">Votre message</span></div></div>` : ""}
+        <div class="mini__bloc${n("grandeCarte")}"><strong>La carte</strong><div class="mini__carte">${plats.map(([p, x]) => `<span>${p}<b>${x}</b></span>`).join("")}</div></div>`;
+      const cible = $("mini").querySelector(".neuf");
+      const haut = cible && cible.closest(".mini__bloc") ? cible.offsetTop - $("mini").offsetTop - 62 : 0;
+      $("mini").scrollTo({ top: Math.max(0, haut), behavior: calme ? "auto" : "smooth" });
+    };
+
+    // Compteur : chaque chiffre roule jusqu'à sa nouvelle valeur
+    const compteur = (total) => {
+      const t = String(total), zone = $("total");
+      if (zone.children.length !== t.length + 1) {
+        zone.innerHTML = [...t].map(() => `<span class="chiffre">${"0123456789".split("").map((c) => `<i>${c}</i>`).join("")}</span>`).join("") + "<span>€</span>";
+        zone.offsetWidth;
+      }
+      [...t].forEach((c, i) => { zone.children[i].style.transform = `translateY(-${c}em)`; });
+    };
+
+    const maj = (neuf) => {
+      const options = [...choix].reduce((s, cle) => s + TARIFS[cle].prix, 0) + pages * TARIFS.page.prix;
+      compteur(base + options);
+      $("total-lu").textContent = `Total : ${euros(base + options)}`;
+      $("total-titre").textContent = CONFIG.prixLancement ? `Prix pour mes ${CONFIG.placesLancement} premiers clients` : "Votre site";
+      $("total-note").innerHTML = CONFIG.prixLancement
+        ? `Ensuite ${euros(CONFIG.prixBase + options)}.<span> En échange : un avis et votre accord pour montrer le site.</span>`
+        : "Prix définitif fixé dans le devis.";
+      $("nb-pages").textContent = pages;
+      $("options").querySelector('[data-pas="-1"]').disabled = pages === 0;
+      $("options").querySelector('[data-pas="1"]').disabled = pages === PAGES.length;
+      const q = new URLSearchParams();
+      if (choix.size) q.set("options", [...choix].join(","));
+      if (pages) q.set("pages", pages);
+      $("envoyer").href = "demande.html" + (q.size ? "?" + q : "");
+      mini(neuf);
+    };
+
+    $("options").addEventListener("submit", (e) => e.preventDefault());
+    $("options").addEventListener("change", (e) => {
+      const cle = e.target.value;
+      if (e.target.checked) choix.add(cle); else choix.delete(cle);
+      // Un seul des deux choix de logo à la fois
+      const oppose = { logoPropre: "logoCreation", logoCreation: "logoPropre" }[cle];
+      if (oppose && e.target.checked) {
+        choix.delete(oppose);
+        $("options").querySelector(`[value="${oppose}"]`).checked = false;
+      }
+      maj(e.target.checked ? cle : null);
+    });
+    $("options").addEventListener("click", (e) => {
+      const pas = Number(e.target.dataset.pas);
+      if (!pas) return;
+      pages = Math.min(PAGES.length, Math.max(0, pages + pas));
+      maj(pas > 0 ? "page" : null);
+    });
+    $("nom-commerce").addEventListener("input", (e) => {
+      mini();
+      try { sessionStorage.setItem("commerce", e.target.value.trim()); } catch { /* stockage bloqué : sans effet */ }
+    });
+    $("options").reset();
+    maj();
+  }
+
+  if ($("onglets")) {
+    exemples();
+    calculateur();
+    $("inclus").innerHTML = INCLUS.map((i) => `<li>${esc(i)}</li>`).join("");
+    $("prix-modif").textContent = euros(CONFIG.prixModification);
+    $("paiement").textContent = `Jusqu'à ${euros(CONFIG.seuilTroisFois)}, la moitié à la commande et la moitié avant la mise en ligne. Au-delà, en trois fois. TVA non applicable, article 293 B du CGI.`;
+    $("contact").innerHTML = `<a href="mailto:${CONFIG.email}">${CONFIG.email}</a>`;
   }
 
   // ---------- Commun aux deux pages ----------
@@ -142,7 +237,9 @@
 
   $("options").innerHTML = FONCTIONS.map((f, i) => `
     <label class="choix__option"><input type="checkbox" name="options" value="${i}"> ${esc(f.nom)}
-      <span class="prix-option">${f.tarif ? plus(f.tarif) : "inclus"}</span></label>`).join("");
+      <span class="prix-option">${f.tarif ? plus(f.tarif) : "inclus"}</span></label>`).join("") + `
+    <label class="choix__option">Pages en plus <input type="number" name="pages" min="0" max="10" value="0" style="width: 72px">
+      <span class="prix-option">${plus("page")} par page</span></label>`;
 
   $("choix-police").innerHTML = POLICES.map((p, i) => `
     <label class="police">
@@ -165,7 +262,23 @@
   const radioModele = form.querySelector(`input[name="modele"][value="${CSS.escape(modeleDemande || "")}"]`);
   if (radioModele) radioModele.checked = true;
 
+  // Choix faits dans le calculateur de la page d'accueil
+  const recus = new URLSearchParams(location.search);
+  const cocher = (nom, val) => { form.querySelector(`input[name="${nom}"][value="${val}"]`).checked = true; };
+  (recus.get("options") || "").split(",").forEach((cle) => {
+    if (cle === "surmesure") cocher("modele", "autre");
+    if (cle === "textes") cocher("textes", "libre");
+    if (cle === "logoPropre") cocher("logo", "recuperer");
+    if (cle === "logoCreation") cocher("logo", "creer");
+    const i = FONCTIONS.findIndex((f) => f.tarif && f.tarif === cle);
+    if (i >= 0) cocher("options", i);
+  });
+  try { form.elements.etablissement.value ||= sessionStorage.getItem("commerce") || ""; } catch { /* stockage bloqué */ }
+  form.elements.pages.value = Math.min(10, Math.max(0, parseInt(recus.get("pages"), 10) || 0));
+
   // ---------- Mail ----------
+
+  const nbPages = () => Math.min(10, Math.max(0, parseInt(valeur("pages"), 10) || 0));
 
   function valeur(nom) {
     const champ = form.elements[nom];
@@ -194,8 +307,9 @@
       const f = FONCTIONS[Number(c.value)];
       if (f.tarif) lignes.push(f.tarif);
     });
-    const total = lignes.reduce((somme, cle) => somme + TARIFS[cle].prix, CONFIG.prixBase);
-    return { lignes, total };
+    const base = CONFIG.prixLancement || CONFIG.prixBase;
+    const total = lignes.reduce((somme, cle) => somme + TARIFS[cle].prix, base) + nbPages() * TARIFS.page.prix;
+    return { lignes, total, base };
   }
 
   function composerMail() {
@@ -277,8 +391,9 @@
     if (valeur("options_autre")) options.push(valeur("options_autre"));
     if (options.length) lignes.push("", "Ce que j'aimerais sur le site :", ...options.map((o) => "- " + o));
 
-    const { lignes: supplements, total } = estimation();
-    lignes.push("", `Estimation indicative : ${euros(total)}`, `- Site vitrine : ${euros(CONFIG.prixBase)}`);
+    const { lignes: supplements, total, base } = estimation();
+    lignes.push("", `Estimation indicative : ${euros(total)}`, `- Site vitrine : ${euros(base)}${CONFIG.prixLancement ? ` (tarif des ${CONFIG.placesLancement} premiers clients, ${euros(CONFIG.prixBase)} ensuite)` : ""}`);
+    if (nbPages()) lignes.push(`- Pages supplémentaires : ${nbPages()} x ${euros(TARIFS.page.prix)}`);
     supplements.forEach((cle) => lignes.push(`- ${TARIFS[cle].nom} : ${plus(cle)}`));
 
     lignes.push(

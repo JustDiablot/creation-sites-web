@@ -1,7 +1,31 @@
 :root {
-  --fond: #f5f3ee;
-  --texte: #171614;
-  --accent: #1f5c55;
+  --fond: #ffffff;
+  --texte: #16150f;
+  --accent: #16150f;
+  --titre: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --corps: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+
+.vitrine h1,
+.vitrine h2,
+.vitrine h3,
+.demande legend {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vitrine .entete {
+  background: #ffc629;
+}
+
+.vitrine .entete__nom {
+  font-weight: 700;
+}
+
+.vitrine .estimation {
+  margin: -24px -24px 20px;
+  padding: 16px 24px;
+  background: #ffc629;
 }
 
 /* Accueil */

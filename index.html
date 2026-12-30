@@ -4,202 +4,109 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Valentin Auffray | Création de sites web à Brunoy</title>
-  <meta name="description" content="Sites vitrines simples et soignés pour les commerces, cafés et artisans de Brunoy et des alentours.">
-  <link rel="preload" href="moteur/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="moteur/style.css">
-  <link rel="stylesheet" href="vitrine.css">
+  <meta name="description" content="Sites internet pour les commerces et artisans de Brunoy et des alentours. Prix fixe, sans abonnement : composez votre site et voyez son prix tout de suite.">
+  <link rel="preload" href="moteur/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="accueil.css">
 </head>
-<body class="vitrine">
+<body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
-
-  <header class="entete">
-    <div class="conteneur entete__barre">
-      <a class="entete__nom" href="#haut">Valentin Auffray</a>
-      <nav class="entete__nav" aria-label="Navigation principale">
-        <a href="#modeles">Modèles</a>
-        <a href="#tarifs">Tarifs</a>
-        <a href="#hebergement">Hébergement</a>
-        <a class="entete__action" href="demande.html">Faire ma demande</a>
-      </nav>
-    </div>
+  <header class="tete">
+    <a class="tete__nom" href="#haut">Valentin Auffray</a>
+    <nav aria-label="Navigation principale">
+      <a href="#prix">Prix</a>
+      <a href="#deroulement">Déroulement</a>
+      <a href="#questions">Questions</a>
+      <a class="tete__action" href="demande.html">Faire ma demande</a>
+    </nav>
   </header>
 
   <main id="contenu">
-    <section class="accueil" id="haut">
-      <div class="conteneur">
-        <p class="surtitre">Création de sites web, Brunoy et alentours</p>
-        <h1 class="vitrine__titre">Un site simple et soigné pour votre commerce.</h1>
-        <div class="vitrine__intro">
-          <p>Je m'appelle Valentin, je suis étudiant ingénieur en cybersécurité à l'EFREI et j'habite Brunoy. Je crée des sites vitrines rapides, sûrs, lisibles sur téléphone et faciles à trouver sur Google.</p>
-          <p class="vitrine__prix" id="prix" hidden></p>
-          <div class="actions">
-            <a class="bouton" href="#modeles">Voir les modèles</a>
-            <a class="bouton bouton--contour" href="demande.html">Faire ma demande</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="modeles" aria-labelledby="titre-modeles">
-      <div class="conteneur">
-        <div class="section__entete">
-          <h2 id="titre-modeles">Les modèles</h2>
-          <p>Chaque modèle s'adapte à vos couleurs, votre logo et vos photos. Ouvrez une démo pour la tester, sur ordinateur comme sur téléphone.</p>
-        </div>
-        <div class="modeles" id="liste-modeles"></div>
-      </div>
-    </section>
-
-    <section class="section" id="etapes" aria-labelledby="titre-etapes">
-      <div class="conteneur">
-        <div class="section__entete">
-          <h2 id="titre-etapes">Comment ça marche</h2>
-        </div>
-        <ol class="etapes">
-          <li class="etape">
-            <span class="etape__numero">01</span>
-            <h3>Vous choisissez un modèle</h3>
-            <p>Celui qui ressemble le plus à votre activité. On pourra l'adapter ensuite.</p>
-          </li>
-          <li class="etape">
-            <span class="etape__numero">02</span>
-            <h3>Vous m'envoyez vos éléments</h3>
-            <p>Logo, photos, horaires, carte ou produits. Ce que vous n'avez pas, je m'en occupe.</p>
-          </li>
-          <li class="etape">
-            <span class="etape__numero">03</span>
-            <h3>On ajuste, puis c'est en ligne</h3>
-            <p>Je vous montre une première version, on la corrige ensemble, puis je mets le site en ligne.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="securite" aria-labelledby="titre-securite">
-      <div class="conteneur">
-        <div class="section__entete">
-          <h2 id="titre-securite">Un site sûr, sans souci pour vous</h2>
-          <p>La cybersécurité, c'est ma spécialité. Vos sites sont pensés pour ne rien vous coûter en tracas, aujourd'hui comme dans cinq ans.</p>
-        </div>
-        <ul class="garanties">
-          <li>
-            <h3>Pas de cookies, pas de pisteurs</h3>
-            <p>Aucune publicité ni mesure d'audience cachée : pas de bandeau cookies à afficher, et rien de vos visiteurs n'est revendu.</p>
-          </li>
-          <li>
-            <h3>Rien à pirater</h3>
-            <p>Pas de base de données ni d'espace d'administration exposé : les failles qui touchent les sites WordPress ne vous concernent pas.</p>
-          </li>
-          <li>
-            <h3>Connexion sécurisée</h3>
-            <p>Le cadenas HTTPS est inclus, et aucune mise à jour de sécurité n'est à faire de votre côté.</p>
-          </li>
-          <li>
-            <h3>Les obligations légales</h3>
-            <p>Les mentions légales et les informations sur les données personnelles sont fournies avec le site, conformément aux règles de la CNIL.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="tarifs" aria-labelledby="titre-tarifs">
-      <div class="conteneur">
-        <div class="section__entete">
-          <h2 id="titre-tarifs">Tarifs</h2>
-          <p>Un prix fixe, connu à l'avance, sans abonnement.</p>
-        </div>
-        <p class="lancement" id="tarifs-lancement" hidden></p>
-        <div class="tarifs">
-          <div class="tarifs__base">
-            <p class="tarifs__libelle">Site vitrine</p>
-            <p class="tarifs__prix" id="tarifs-base"></p>
-            <ul class="tarifs__inclus" id="tarifs-inclus"></ul>
-          </div>
-          <table class="couts tarifs__options">
-            <caption>Options</caption>
-            <tbody id="tarifs-options"></tbody>
-          </table>
-        </div>
-        <p class="note">Paiement : <span id="tarifs-paiement"></span> TVA non applicable, article 293 B du CGI.</p>
-      </div>
-    </section>
-
-    <section class="section" id="hebergement" aria-labelledby="titre-hebergement">
-      <div class="conteneur">
-        <div class="section__entete">
-          <h2 id="titre-hebergement">Hébergement et nom de domaine</h2>
-          <p>Pas d'abonnement chez moi : votre site vous appartient, et vous ne payez que votre nom de domaine, directement à un hébergeur.</p>
-        </div>
-        <ol class="etapes">
-          <li class="etape">
-            <span class="etape__numero">01</span>
-            <h3>Tout est à votre nom</h3>
-            <p>Le nom de domaine (ex. moncommerce.fr) et l'hébergement sont ouverts à votre nom, avec votre adresse mail. Si un jour vous changez de prestataire, vous gardez tout.</p>
-          </li>
-          <li class="etape">
-            <span class="etape__numero">02</span>
-            <h3>Je m'occupe de l'installation</h3>
-            <p>On fait la mise en ligne ensemble, en une demi-heure environ. Vous réglez vous-même votre nom de domaine, je fais tous les réglages techniques.</p>
-          </li>
-          <li class="etape">
-            <span class="etape__numero">03</span>
-            <h3>Aucun engagement</h3>
-            <p>Pas de contrat ni d'abonnement avec moi. Vous voulez changer vos horaires ou ajouter une page plus tard ? Je m'en occupe à la demande, sur devis.</p>
-          </li>
-        </ol>
-
-        <div class="hebergement">
-          <table class="couts">
-            <caption>Avec l'hébergement gratuit, chaque année</caption>
-            <tbody>
-              <tr><th scope="row">Hébergement du site</th><td>0 €</td></tr>
-              <tr><th scope="row">Nom de domaine</th><td>environ 10 à 15 €</td></tr>
-              <tr><th scope="row">Abonnement chez moi</th><td>aucun</td></tr>
-            </tbody>
-          </table>
-          <div class="encadre">
-            <h3>Vous payez déjà un hébergeur&nbsp;?</h3>
-            <p>Si vous avez déjà un abonnement d'hébergement (OVH, o2switch, Ionos...), deux possibilités :</p>
-            <ul>
-              <li><strong>Vous le gardez</strong> : j'installe le site chez lui, et vous continuez à payer votre abonnement comme aujourd'hui.</li>
-              <li><strong>Vous le résiliez</strong> : on passe à l'hébergement gratuit, et vous ne payez plus que votre nom de domaine.</li>
-            </ul>
-            <p>Je regarde votre situation avec vous et je vous conseille la solution la plus simple.</p>
-          </div>
-        </div>
-        <p class="note">Le site est léger et sans base de données : il peut être hébergé gratuitement par des services reconnus (Cloudflare, Netlify). Le nom de domaine se prend chez un registrar comme OVH, Gandi ou Infomaniak.</p>
-      </div>
-    </section>
-
-    <section class="section appel" aria-labelledby="titre-appel">
-      <div class="conteneur appel__grille">
+    <section class="heros" id="haut">
+      <div class="heros__texte">
+        <h1>Votre commerce mérite un vrai site.</h1>
         <div>
-          <h2 id="titre-appel">Un projet&nbsp;?</h2>
-          <p>Choisissez un modèle, indiquez ce que vous avez déjà et ce que vous souhaitez : un mail tout prêt est créé pour vous, en quelques minutes.</p>
+          <p>Je crée des sites pour les commerces et artisans de Brunoy et des alentours. Prix fixe, sans abonnement.</p>
+          <p><a class="bouton" href="#prix">Composer mon site</a></p>
         </div>
-        <div class="actions">
-          <a class="bouton" href="demande.html">Faire ma demande</a>
+      </div>
+      <div class="scene" id="scene">
+        <div class="scene__barre">
+          <div class="onglets" id="onglets" role="group" aria-label="Choisir un exemple"></div>
+          <a id="ouvrir-demo" target="_blank" rel="noopener">Ouvrir la démo</a>
+        </div>
+        <div class="ecran ecran--ordi"><img id="vue-ordi" width="1280" height="2900" alt=""></div>
+        <div class="ecran ecran--tel"><img id="vue-tel" width="500" height="2200" alt=""></div>
+      </div>
+      <p class="heros__note">Exemples réalisés pour des commerces fictifs.</p>
+    </section>
+
+    <section class="prix" id="prix" aria-labelledby="titre-prix">
+      <div class="prix__entete">
+        <h2 id="titre-prix">Composez votre site, le prix suit</h2>
+        <label class="nom">Le nom de votre commerce
+          <input id="nom-commerce" maxlength="28" placeholder="Le Café du Coin" autocomplete="organization"></label>
+      </div>
+      <div class="prix__grille">
+        <form class="options" id="options" aria-label="Options du site"></form>
+        <div class="resultat">
+          <div class="mini" id="mini" aria-hidden="true"></div>
+          <div class="total">
+            <div>
+              <p class="total__titre" id="total-titre"></p>
+              <p class="total__prix" id="total" aria-hidden="true"></p>
+              <p class="invisible" id="total-lu" aria-live="polite"></p>
+              <p class="total__note" id="total-note"></p>
+            </div>
+            <a class="bouton" id="envoyer" href="demande.html">Continuer avec ce choix</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="mentions" aria-labelledby="titre-mentions">
-      <div class="conteneur conteneur--etroit legal">
-        <h2 id="titre-mentions">Mentions légales</h2>
-        <p>Éditeur : Valentin Auffray, <span id="mentions-contact"></span></p>
-        <p>Hébergement : GitHub Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis.</p>
-        <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée. Les démonstrations utilisent des noms et des textes fictifs.</p>
+    <section class="compris" aria-labelledby="titre-compris">
+      <h2 id="titre-compris">Toujours compris</h2>
+      <ul id="inclus"></ul>
+    </section>
+
+    <section class="deroulement" id="deroulement" aria-labelledby="titre-deroulement">
+      <h2 id="titre-deroulement">De la demande à la mise en ligne</h2>
+      <ol>
+        <li><h3>On en parle</h3><p>Vous m'envoyez votre demande. Je vous réponds avec un devis au prix fixe.</p></li>
+        <li><h3>Vous m'envoyez vos photos</h3><p>Avec vos horaires et vos textes. Ce qui manque, on le voit ensemble.</p></li>
+        <li><h3>Vous corrigez</h3><p>Je vous montre le site. Deux séries de corrections sont comprises.</p></li>
+        <li><h3>Le site est en ligne</h3><p>Comptez deux à trois semaines après réception de vos photos.</p></li>
+      </ol>
+    </section>
+
+    <section class="moi" aria-labelledby="titre-moi">
+      <h2 id="titre-moi">Fait par un étudiant en cybersécurité, à Brunoy</h2>
+      <div>
+        <p>Je m'appelle Valentin, je suis élève ingénieur à l'EFREI. Vous parlez directement à la personne qui fait votre site.</p>
+        <p>Mes sites n'ont ni base de données ni page d'administration, les deux cibles habituelles des pirates. Ils ne suivent pas vos visiteurs, donc pas de bandeau cookies.</p>
       </div>
+    </section>
+
+    <section class="questions" id="questions" aria-labelledby="titre-questions">
+      <h2 id="titre-questions">Questions fréquentes</h2>
+      <div>
+        <details><summary>Combien ça coûte ensuite, chaque année ?</summary><p>Seulement votre nom de domaine, c'est-à-dire votre adresse (moncommerce.fr) : environ 10 à 15 € par an, payés directement au vendeur du nom. L'hébergement, la place où le site est rangé, coûte 0 €. Et vous n'avez aucun abonnement chez moi.</p></details>
+        <details><summary>Le site est-il vraiment à moi ?</summary><p>Oui. Le nom de domaine et l'hébergement sont ouverts à votre nom, avec votre adresse mail. Si vous changez de prestataire, vous gardez tout.</p></details>
+        <details><summary>Et si mes horaires changent ?</summary><p>Vous me l'écrivez et je m'en occupe, pour <span id="prix-modif"></span> par demande. Vous pouvez aussi le faire vous-même : les fichiers du site sont à vous et je vous donne un mode d'emploi. Si une de vos modifications bloque le site, je peux le remettre en état, au même tarif.</p></details>
+        <details><summary>J'ai déjà un hébergeur, je fais quoi ?</summary><p>Chez un hébergeur classique (OVH, Ionos, o2switch...), je peux en général y installer votre site, et je vérifie avant le devis. Avec Wix, Squarespace ou Shopify, ce n'est pas possible : on passe à l'hébergement gratuit. Avant de résilier quoi que ce soit, on vérifie que vous ne perdez ni votre nom de domaine ni vos adresses mail.</p></details>
+        <details><summary>Comment se passe le paiement ?</summary><p id="paiement"></p></details>
+      </div>
+    </section>
+
+    <section class="fin">
+      <h2>Parlons de votre commerce</h2>
+      <p><a class="bouton" href="demande.html">Faire ma demande</a> <span>ou écrivez à <span id="contact"></span></span></p>
     </section>
   </main>
 
-  <footer class="pied">
-    <div class="conteneur pied__barre">
-      <span>© <span id="annee"></span> Valentin Auffray</span>
-      <a href="#mentions">Mentions légales</a>
-    </div>
+  <footer id="mentions">
+    <p>© <span id="annee"></span> Valentin Auffray. Éditeur : Valentin Auffray, <span id="mentions-contact"></span></p>
+    <p>Hébergement : GitHub Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis. Ce site ne dépose aucun cookie et ne collecte aucune donnée.</p>
   </footer>
-
   <script src="vitrine.js"></script>
 </body>
 </html>

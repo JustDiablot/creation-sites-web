@@ -4,15 +4,16 @@ Site de présentation des modèles, à publier sur GitHub Pages. Aucun build, au
 
 ## Contenu
 
-- `index.html` : présentation (modèles, étapes, hébergement, mentions légales).
+- `index.html` : présentation (exemples, calculateur de prix, déroulement, questions, mentions légales).
 - `demande.html` : formulaire qui prépare le mail de demande (`demande.html?modele=cafe` présélectionne un modèle).
-- `vitrine.css`, `vitrine.js` : styles et script communs aux deux pages.
+- `accueil.css` : styles de la page de présentation ; `vitrine.css` : styles du formulaire ; `vitrine.js` : script commun (tarifs, calculateur, mail).
+- `apercus/` : captures des démos affichées en haut de la page, à refaire si une démo change.
 - `moteur/` : moteur commun à tous les sites clients (`app.js`, `style.css`, polices).
 - `demos/cafe`, `demos/commerce`, `demos/artisan` : les démos, chacune décrite par son `site.config.js`.
 
 ## Réglages de la vitrine
 
-En haut de `vitrine.js` : `CONFIG` (adresse mail, prix de base, offre de lancement, seuil du paiement en trois fois) et `TARIFS` (options). La page Tarifs et l'estimation du formulaire utilisent les mêmes données.
+En haut de `vitrine.js` : `CONFIG` (adresse mail, prix de base, offre de lancement, seuil du paiement en trois fois) et `TARIFS` (options). Le calculateur et l'estimation du formulaire utilisent les mêmes données.
 
 ## Créer le site d'un client
 
